@@ -54,3 +54,59 @@ Klasa `IntegersToWordsTest` w pliku `TestTransformer.java` sprawdza liczby dodat
 | 999, 1000, -123, -1000 | dziewięćset dziewięćdziesiąt dziewięć, tysiąc, minus sto dwadzieścia trzy, minus tysiąc | dziewięćset dziewięćdziesiąt dziewięć, tysiąc, minus sto dwadzieścia trzy, minus tysiąc | OK |
 | 1001 -1001 3.14 -2,5 abc123 | 1001 -1001 3.14 -2,5 abc123 | 1001 -1001 3.14 -2,5 abc123 | OK |
 | Kot Ali ma 9 żyć a jej pies 99 miesięcy. | Kot Ali ma dziewięć żyć a jej pies dziewięćdziesiąt dziewięć miesięcy. | Kot Ali ma dziewięć żyć a jej pies dziewięćdziesiąt dziewięć miesięcy. | OK |
+
+
+
+## Rozwijanie skrótów
+
+`ExpandAbbreviationsDecorator` zamienia wybrane skróty
+na ich pełne odpowiedniki z zachowaniem wielkości liter.
+
+Obsługiwane skróty:
+
+| Skrót | Pełna postać |
+| --- | --- |
+| prof. | profesor |
+| dr | doktor |
+| np. | na przykład |
+| itp. | i tym podobne |
+
+### Przykład działania
+
+Dla transformacji `EXPAND_ABBREVIATIONS`:
+
+```text
+Pan Prof. spóźnił się na zajęcia
+```
+
+Wynik:
+
+```text
+Pan Profesor spóźnił się na zajęcia
+```
+
+### Testy
+
+Klasa `ExpandAbbreviationsTest` w pliku `TestTransformer.java`
+sprawdza rozwijanie skrótów, zachowanie wielkości liter
+oraz pozostawienie pozostałych wyrazów bez zmian.
+Wypisuje `OK` lub `BŁĄD`.
+
+## Zwijanie w skróty
+
+`ShortenAbbreviationsDecorator` zamienia pełne postacie
+wybranych wyrażeń na skróty z zachowaniem wielkości liter.
+
+### Przykład działania
+
+Dla transformacji `SHORTEN_ABBREVIATIONS`:
+
+```text
+Pan Profesor spóźnił się na zajęcia
+```
+
+Wynik:
+
+```text
+Pan Prof. spóźnił się na zajęcia
+```
