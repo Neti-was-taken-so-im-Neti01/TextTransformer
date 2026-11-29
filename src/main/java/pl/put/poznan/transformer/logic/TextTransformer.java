@@ -26,6 +26,14 @@ public class TextTransformer {
                         result = new TestDecorator(result);
                         break;
 
+                    case "EXPAND_ABBREVIATIONS":
+                        result = new ExpandAbbreviationsDecorator(result);
+                        break;
+
+                    case "SHORTEN_ABBREVIATIONS":
+                        result = new ShortenAbbreviationsDecorator(result);
+                        break;
+
                     default:
                         // Brak obslugi nieznanych transformacji
                         throw new IllegalArgumentException(
@@ -38,3 +46,5 @@ public class TextTransformer {
         return result.transform(text);
     }
 }
+
+
