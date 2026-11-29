@@ -55,7 +55,32 @@ Klasa `IntegersToWordsTest` w pliku `TestTransformer.java` sprawdza liczby dodat
 | 1001 -1001 3.14 -2,5 abc123 | 1001 -1001 3.14 -2,5 abc123 | 1001 -1001 3.14 -2,5 abc123 | OK |
 | Kot Ali ma 9 żyć a jej pies 99 miesięcy. | Kot Ali ma dziewięć żyć a jej pies dziewięćdziesiąt dziewięć miesięcy. | Kot Ali ma dziewięć żyć a jej pies dziewięćdziesiąt dziewięć miesięcy. | OK |
 
+## Konwersja liczb zmiennoprzecinkowych
 
+`FloatsToWordsDecorator` dziedziczy po `IntegersToWordsDecorator` i wykorzystuje jego regex oraz metodę `toWords`. Zamienia liczby z jedną lub dwiema cyframi po kropce lub przecinku na polskie słowa.
+
+### Przykład działania
+
+Dla transformacji `FLOATS_TO_WORDS`:
+
+```text
+Mam 1.5 litra wody.
+```
+
+Wynik:
+
+```text
+Mam jeden i pięć dziesiątych litra wody.
+```
+
+### Testy
+
+Klasa `FloatsToWordsTest` sprawdza niektóre przypadki. Wypisuje `OK` lub `BŁĄD`.
+
+| Wejście | Oczekiwany wynik | Otrzymany wynik | Stan |
+| --- | --- | --- | --- |
+| 1.5, 2,05, -0.25 | jeden i pięć dziesiątych, dwa i pięć setnych, minus dwadzieścia pięć setnych | jeden i pięć dziesiątych, dwa i pięć setnych, minus dwadzieścia pięć setnych | OK |
+| 1.01; 1.02; 3.14; 123; 1.234; 1001.25 | jeden i jedna setna; jeden i dwie setne; trzy i czternaście setnych; 123; 1.234; 1001.25 | jeden i jedna setna; jeden i dwie setne; trzy i czternaście setnych; 123; 1.234; 1001.25 | OK |
 
 ## Rozwijanie skrótów
 

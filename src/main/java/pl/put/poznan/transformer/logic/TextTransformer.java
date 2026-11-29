@@ -25,8 +25,13 @@ public class TextTransformer {
                     case "TEST":
                         result = new TestDecorator(result);
                         break;
+
                     case "INTEGERS_TO_WORDS":
                         result = new IntegersToWordsDecorator(result);
+                        break;
+
+                    case "FLOATS_TO_WORDS":
+                        result = new FloatsToWordsDecorator(result);
                         break;
 
                     case "EXPAND_ABBREVIATIONS":
