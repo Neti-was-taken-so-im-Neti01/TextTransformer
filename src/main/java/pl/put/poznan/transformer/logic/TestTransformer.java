@@ -12,6 +12,9 @@ public class TestTransformer {
         System.out.println("\n--IntegersToWordsTest--");
         IntegersToWordsTest.run();
 
+        System.out.println("\n--FloatsToWordsTest--");
+        FloatsToWordsTest.run();
+
         
         System.out.println("\n--ExpandAbbreviationsTest--");
         ExpandAbbreviationsTest.run();
@@ -125,6 +128,34 @@ class IntegersToWordsTest {
                 {"999, 1000, -123, -1000", "dziewięćset dziewięćdziesiąt dziewięć, tysiąc, minus sto dwadzieścia trzy, minus tysiąc"},
                 {"1001 -1001 3.14 -2,5 abc123", "1001 -1001 3.14 -2,5 abc123"},
                 {"Kot Ali ma 9 żyć a jej pies 99 miesięcy.", "Kot Ali ma dziewięć żyć a jej pies dziewięćdziesiąt dziewięć miesięcy."}
+        };
+
+        for (String[] testCase : cases) {
+            String input = testCase[0];
+            String expected = testCase[1];
+            String actual = transformer.transform(input);
+
+            //Input, Output, Actual
+            System.out.println("I: '" + input + "' \nE: '" + expected + "' \nA: '" + actual + "'");
+            System.out.println(expected.equals(actual) ? "OK" : "BŁĄD");
+            System.out.println();
+        }
+    }
+}
+
+/**
+ * Test FloatsToWordsDecorator'a
+ */
+class FloatsToWordsTest {
+
+    public static void run() {
+        TextTransformer transformer = new TextTransformer(
+                new String[]{"FLOATS_TO_WORDS"}
+        );
+
+        String[][] cases = {
+                {"1.5, 2,05, -0.25", "jeden i pięć dziesiątych, dwa i pięć setnych, minus dwadzieścia pięć setnych"},
+                {"1.01; 1.02; 3.14; 123; 1.234; 1001.25", "jeden i jedna setna; jeden i dwie setne; trzy i czternaście setnych; 123; 1.234; 1001.25"}
         };
 
         for (String[] testCase : cases) {

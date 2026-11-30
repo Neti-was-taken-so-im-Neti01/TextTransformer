@@ -12,7 +12,8 @@ public class IntegersToWordsDecorator extends TextDecorator {
     // Wyszukuje liczby z opcjonalnym znakiem + lub -.
     // Przed i po liczbie dopuszcza początek lub koniec tekstu, biały znak albo jeden ze znaków: . , ; : ! ? ( ) [ ] { }
     // Dopasowuje również cały zapis ułamkowy, np. 3.14 lub 2,5, aby podczas konwersji pozostawić go bez zmian.
-    private static final Pattern NUMBER = Pattern.compile(
+    // Zmieniam na protected, żeby FloatsToWords działał.
+    protected static final Pattern NUMBER = Pattern.compile(
             "(?<![^\\s.,;:!?()\\[\\]{}])[+-]?[0-9]+([.,][0-9]+)*(?![^\\s.,;:!?()\\[\\]{}])"
     );
 
@@ -102,7 +103,8 @@ public class IntegersToWordsDecorator extends TextDecorator {
         return result.toString();
     }
 
-    private static String toWords(int number) {
+    // Ustawiam na protected, żeby FloatsToWordsDecorator mógł to odziedziczyć
+    protected static String toWords(int number) {
         if (number < 0) {
             return "minus " + toWords(-number);
         }
