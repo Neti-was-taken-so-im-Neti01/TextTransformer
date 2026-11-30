@@ -23,8 +23,8 @@ Od commit'a #4e7bba8 projekt TextTransformer poddany zostaje wersjonowaniu za po
 
 *X.Y*
 
-gdzie:
-X - najnowsza stabilna wersja projektu, która buduje się i jest w pełni funkcjonalna
+gdzie:<br>
+X - najnowsza stabilna wersja projektu, która buduje się i jest w pełni funkcjonalna<br>
 Y - najnowsza nowa funkcjonalność lub poprawka
 
 Zmiany tag'u jak i wersji projektu w `pom.xml` powinny być dokonywane wraz z merge'em branch'a podczas pull request'u. Może to być osobny commit niepowiązany z jakimkolwiek Issue.
