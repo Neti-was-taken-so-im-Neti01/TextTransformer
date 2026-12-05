@@ -42,6 +42,10 @@ public class TextTransformer {
                         result = new ShortenAbbreviationsDecorator(result);
                         break;
 
+                    case "LATEX_SPECIAL_CHARACTERS":
+                        result = new LatexSpecialCharactersDecorator(result);
+                        break;
+
                     default:
                         // Brak obslugi nieznanych transformacji
                         throw new IllegalArgumentException(

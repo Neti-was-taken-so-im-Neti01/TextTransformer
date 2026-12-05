@@ -21,6 +21,9 @@ public class TestTransformer {
 
         System.out.println("\n--ShortenAbbreviationsTest--");
         ShortenAbbreviationsTest.run();
+
+        System.out.println("\n--LatexSpecialCharactersTest--");
+        LatexSpecialCharactersTest.run();
         
     }
 }
@@ -164,6 +167,41 @@ class FloatsToWordsTest {
             String actual = transformer.transform(input);
 
             //Input, Output, Actual
+            System.out.println("I: '" + input + "' \nE: '" + expected + "' \nA: '" + actual + "'");
+            System.out.println(expected.equals(actual) ? "OK" : "BŁĄD");
+            System.out.println();
+        }
+    }
+}
+
+/**
+ * Klasa testująca poprawność zamiany znaków specjalnych
+ * na format LaTeX.
+ */
+class LatexSpecialCharactersTest {
+
+    public static void run() {
+        TextTransformer transformer = new TextTransformer(
+                new String[]{"LATEX_SPECIAL_CHARACTERS"}
+        );
+
+        String[][] cases = {
+                {"&", "\\&"},
+                {"$", "\\$"},
+                {"John Smith & Sons", "John Smith \\& Sons"},
+                {"Price: $100", "Price: \\$100"},
+                {"$10 & $20", "\\$10 \\& \\$20"},
+                {"&&$$", "\\&\\&\\$\\$"},
+                {"Ala ma kota", "Ala ma kota"},
+                {"100% #test", "100% #test"},
+                {"", ""}
+        };
+
+        for (String[] testCase : cases) {
+            String input = testCase[0];
+            String expected = testCase[1];
+            String actual = transformer.transform(input);
+
             System.out.println("I: '" + input + "' \nE: '" + expected + "' \nA: '" + actual + "'");
             System.out.println(expected.equals(actual) ? "OK" : "BŁĄD");
             System.out.println();
