@@ -135,3 +135,50 @@ Wynik:
 ```text
 Pan Prof. spóźnił się na zajęcia
 ```
+
+## Konwersja znaków specjalnych na format LaTeX
+
+`LatexSpecialCharactersDecorator` zamienia wybrane znaki specjalne
+na format wspierany przez LaTeX poprzez dodanie przed nimi
+odwrotnego ukośnika. Pozostałe znaki pozostają bez zmian.
+
+Obsługiwane znaki:
+
+| Znak | Postać LaTeX |
+| --- | --- |
+| `&` | `\&` |
+| `$` | `\$` |
+
+### Przykład działania
+
+Dla transformacji `LATEX_SPECIAL_CHARACTERS`:
+
+```text
+John Smith & Sons
+```
+
+Wynik:
+
+```text
+John Smith \& Sons
+```
+
+### Testy
+
+Klasa `LatexSpecialCharactersTest` w pliku `TestTransformer.java`
+sprawdza zamianę pojedynczych znaków specjalnych, występowanie
+wielu znaków specjalnych w tekście, pozostawienie pozostałych
+znaków bez zmian oraz obsługę pustego tekstu.
+Wypisuje `OK` lub `BŁĄD`.
+
+| Wejście | Oczekiwany wynik |
+| --- | --- |
+| `&` | `\&` |
+| `$` | `\$` |
+| `John Smith & Sons` | `John Smith \& Sons` |
+| `Price: $100` | `Price: \$100` |
+| `$10 & $20` | `\$10 \& \$20` |
+| `&&$$` | `\&\&\$\$` |
+| `Ala ma kota` | `Ala ma kota` |
+| `100% #test` | `100% #test` |
+| Pusty tekst | Pusty tekst |
