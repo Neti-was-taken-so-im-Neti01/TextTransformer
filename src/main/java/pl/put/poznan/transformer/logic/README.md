@@ -182,3 +182,20 @@ Wypisuje `OK` lub `BŁĄD`.
 | `Ala ma kota` | `Ala ma kota` |
 | `100% #test` | `100% #test` |
 | Pusty tekst | Pusty tekst |
+
+## Usuwanie powtarzających się wyrazów
+
+Transformacja `REMOVE_DUPLICATES` usuwa identyczne wyrazy występujące bezpośrednio obok siebie, pozostawiając tylko ich pierwsze wystąpienie.
+
+### Testy
+
+Testy znajdują się w klasie `RemoveDuplicatesTest` w pliku `TestTransformer.java`.
+
+| Tekst wejściowy | Oczekiwany wynik |
+|---|---|
+| do do | do |
+| do do do do | do |
+| do do po po | do po |
+| żółć żółć 你好 你好 | żółć 你好 |
+
+Testy można uruchomić za pomocą metody `main()` klasy `TestTransformer`.
