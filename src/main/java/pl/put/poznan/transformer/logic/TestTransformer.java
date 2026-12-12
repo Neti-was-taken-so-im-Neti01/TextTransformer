@@ -24,7 +24,9 @@ public class TestTransformer {
 
         System.out.println("\n--LatexSpecialCharactersTest--");
         LatexSpecialCharactersTest.run();
-        
+
+        System.out.println("\n--RemoveDuplicatesTest--");
+        RemoveDuplicatesTest.run();
     }
 }
 
@@ -195,6 +197,32 @@ class LatexSpecialCharactersTest {
                 {"Ala ma kota", "Ala ma kota"},
                 {"100% #test", "100% #test"},
                 {"", ""}
+        };
+
+        for (String[] testCase : cases) {
+            String input = testCase[0];
+            String expected = testCase[1];
+            String actual = transformer.transform(input);
+
+            System.out.println("I: '" + input + "' \nE: '" + expected + "' \nA: '" + actual + "'");
+            System.out.println(expected.equals(actual) ? "OK" : "BŁĄD");
+            System.out.println();
+        }
+    }
+}
+
+class RemoveDuplicatesTest {
+
+    public static void run() {
+        TextTransformer transformer = new TextTransformer(
+                new String[]{"REMOVE_DUPLICATES"}
+        );
+
+        String[][] cases = {
+                {"do do", "do"},
+                {"do do do do", "do"},
+                {"do do po po", "do po"},
+                {"żółć żółć 工程師 工程師", "żółć 工程師"}
         };
 
         for (String[] testCase : cases) {
