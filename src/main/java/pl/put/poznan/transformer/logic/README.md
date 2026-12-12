@@ -249,6 +249,39 @@ Klasy `UpperTest`, `LowerTest` oraz `CapitalizeTest` w pliku `TestTransformer.ja
 | `CAPITALIZE` | `hello\nworld` | `Hello\nWorld` |
 | `CAPITALIZE` | Pusty tekst | Pusty tekst |
 
+## Odwracanie tekstu z zachowaniem pozycji wielkich i małych liter
+
+`ReverseDecorator` odwraca kolejność znaków w tekście, zachowując pozycje wielkich i małych liter względem oryginalnego ciągu znaków. Oznacza to, że po odwróceniu tekstu wielkie litery znajdują się na tych samych pozycjach, na których występowały przed transformacją. Pozostałe litery są zamieniane na małe.
+
+Transformacja obsługuje pełne punkty kodowe Unicode, w tym znaki spoza podstawowej płaszczyzny Unicode.
+
+### Przykład działania
+
+Dla transformacji `REVERSE`:
+
+```text
+MirEk
+```
+
+Wynik:
+
+```text
+KerIm
+```
+
+### Testy
+
+Klasa `ReverseTest` w pliku `TestTransformer.java` sprawdza odwracanie ciągu znaków, zachowanie pozycji wielkich i małych liter, obsługę znaków Unicode oraz pustego tekstu. Testy wypisują `OK` lub `BŁĄD`.
+
+| Wejście | Oczekiwany wynik |
+| --- | --- |
+| `MirEk` | `KerIm` |
+| `Hello` | `Olleh` |
+| `ABC` | `CBA` |
+| `abc` | `cba` |
+| `Ala ma kota` | `Atok am ala` |
+| Pusty tekst | Pusty tekst |
+
 
 ## REST API
 
