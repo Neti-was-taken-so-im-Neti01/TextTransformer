@@ -15,7 +15,6 @@ public class TestTransformer {
         System.out.println("\n--FloatsToWordsTest--");
         FloatsToWordsTest.run();
 
-        
         System.out.println("\n--ExpandAbbreviationsTest--");
         ExpandAbbreviationsTest.run();
 
@@ -24,6 +23,15 @@ public class TestTransformer {
 
         System.out.println("\n--LatexSpecialCharactersTest--");
         LatexSpecialCharactersTest.run();
+
+        System.out.println("\n--UpperTest--");
+        UpperTest.run();
+
+        System.out.println("\n--LowerTest--");
+        LowerTest.run();
+
+        System.out.println("\n--CapitalizeTest--");
+        CapitalizeTest.run();
         
     }
 }
@@ -194,6 +202,101 @@ class LatexSpecialCharactersTest {
                 {"&&$$", "\\&\\&\\$\\$"},
                 {"Ala ma kota", "Ala ma kota"},
                 {"100% #test", "100% #test"},
+                {"", ""}
+        };
+
+        for (String[] testCase : cases) {
+            String input = testCase[0];
+            String expected = testCase[1];
+            String actual = transformer.transform(input);
+
+            System.out.println("I: '" + input + "' \nE: '" + expected + "' \nA: '" + actual + "'");
+            System.out.println(expected.equals(actual) ? "OK" : "BŁĄD");
+            System.out.println();
+        }
+    }
+}
+
+/**
+ * Test zamiany wszystkich liter na wielkie.
+ */
+class UpperTest {
+
+    public static void run() {
+        TextTransformer transformer = new TextTransformer(
+                new String[]{"UPPERCASE"}
+        );
+
+        String[][] cases = {
+                {"hello world", "HELLO WORLD"},
+                {"Ala ma kota", "ALA MA KOTA"},
+                {"hello\tworld", "HELLO\tWORLD"},
+                {"hello\nworld", "HELLO\nWORLD"},
+                {"Piękny słoneczny dzień", "PIĘKNY SŁONECZNY DZIEŃ"},
+                {"", ""}
+        };
+
+        for (String[] testCase : cases) {
+            String input = testCase[0];
+            String expected = testCase[1];
+            String actual = transformer.transform(input);
+
+            System.out.println("I: '" + input + "' \nE: '" + expected + "' \nA: '" + actual + "'");
+            System.out.println(expected.equals(actual) ? "OK" : "BŁĄD");
+            System.out.println();
+        }
+    }
+}
+
+/**
+ * Test zamiany wszystkich liter na małe.
+ */
+class LowerTest {
+
+    public static void run() {
+        TextTransformer transformer = new TextTransformer(
+                new String[]{"LOWERCASE"}
+        );
+
+        String[][] cases = {
+                {"HELLO WORLD", "hello world"},
+                {"Ala Ma Kota", "ala ma kota"},
+                {"HELLO\tWORLD", "hello\tworld"},
+                {"HELLO\nWORLD", "hello\nworld"},
+                {"PIĘKNY SŁONECZNY DZIEŃ", "piękny słoneczny dzień"},
+                {"", ""}
+        };
+
+        for (String[] testCase : cases) {
+            String input = testCase[0];
+            String expected = testCase[1];
+            String actual = transformer.transform(input);
+
+            System.out.println("I: '" + input + "' \nE: '" + expected + "' \nA: '" + actual + "'");
+            System.out.println(expected.equals(actual) ? "OK" : "BŁĄD");
+            System.out.println();
+        }
+    }
+}
+
+/**
+ * Test zamiany pierwszej litery każdego wyrazu na wielką.
+ */
+class CapitalizeTest {
+
+    public static void run() {
+        TextTransformer transformer = new TextTransformer(
+                new String[]{"CAPITALIZE"}
+        );
+
+        String[][] cases = {
+                {"hello world", "Hello World"},
+                {"ala ma kota", "Ala Ma Kota"},
+                {"  hello    world", "  Hello    World"},
+                {"hello\tworld", "Hello\tWorld"},
+                {"hello\nworld", "Hello\nWorld"},
+                {"  hello\t  world\njava  ", "  Hello\t  World\nJava  "},
+                {"piękny słoneczny dzień", "Piękny Słoneczny Dzień"},
                 {"", ""}
         };
 

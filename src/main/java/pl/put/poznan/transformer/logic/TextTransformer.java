@@ -45,6 +45,18 @@ public class TextTransformer {
                     case "LATEX_SPECIAL_CHARACTERS":
                         result = new LatexSpecialCharactersDecorator(result);
                         break;
+                    
+                    case "UPPERCASE":
+                        result = new UpperDecorator(result);
+                        break;
+                
+                    case "LOWERCASE":
+                        result = new LowerDecorator(result);
+                        break;
+
+                    case "CAPITALIZE":
+                        result = new CapitalizeDecorator(result);
+                        break;
 
                     default:
                         // Brak obslugi nieznanych transformacji
