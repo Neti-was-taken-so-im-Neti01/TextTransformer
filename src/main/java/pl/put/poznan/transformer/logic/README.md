@@ -200,6 +200,56 @@ Testy znajdują się w klasie `RemoveDuplicatesTest` w pliku `TestTransformer.ja
 
 Testy można uruchomić za pomocą metody `main()` klasy `TestTransformer`.
 
+## Zmiana wielkości liter
+
+Transformacja `UpperDecorator` zamienia wszystkie litery na wielkie, `LowerDecorator` zamienia wszystkie litery na małe, a `CapitalizeDecorator` zamienia pierwszą literę każdego wyrazu na wielką. 
+Oryginalne spacje, tabulatory oraz znaki nowej linii pozostają bez zmian.
+
+### Dostępne transformacje
+
+| Transformacja | Działanie |
+| --- | --- |
+| `UPPERCASE` | Zamiana wszystkich liter na wielkie |
+| `LOWERCASE` | Zamiana wszystkich liter na małe |
+| `CAPITALIZE` | Zamiana pierwszej litery każdego wyrazu na wielką |
+
+### Przykład działania
+
+Dla tekstu:
+
+```text
+hello world
+```
+
+Wyniki transformacji:
+
+| Transformacja | Wynik |
+| --- | --- |
+| `UPPERCASE` | `HELLO WORLD` |
+| `LOWERCASE` | `hello world` |
+| `CAPITALIZE` | `Hello World` |
+
+### Testy
+
+Klasy `UpperTest`, `LowerTest` oraz `CapitalizeTest` w pliku `TestTransformer.java` sprawdzają poprawność działania poszczególnych transformacji, obsługę pustego tekstu oraz zachowanie spacji, tabulatorów i znaków nowej linii. Testy wypisują `OK` lub `BŁĄD`.
+
+**Przykładowe przypadki testowe:**
+
+| Transformacja | Wejście | Oczekiwany wynik |
+| --- | --- | --- |
+| `UPPER` | `hello world` | `HELLO WORLD` |
+| `UPPER` | `hello\tworld` | `HELLO\tWORLD` |
+| `UPPER` | `hello\nworld` | `HELLO\nWORLD` |
+| `LOWER` | `HELLO WORLD` | `hello world` |
+| `LOWER` | `HELLO\tWORLD` | `hello\tworld` |
+| `LOWER` | `HELLO\nWORLD` | `hello\nworld` |
+| `CAPITALIZE` | `hello world` | `Hello World` |
+| `CAPITALIZE` | `  hello    world` | `  Hello    World` |
+| `CAPITALIZE` | `hello\tworld` | `Hello\tWorld` |
+| `CAPITALIZE` | `hello\nworld` | `Hello\nWorld` |
+| `CAPITALIZE` | Pusty tekst | Pusty tekst |
+
+
 ## REST API
 
 Program obsługuje żądania HTTP poprzez REST API oraz Spring Boot'a, dzięki czemu możliwa jest komunikacja z działającym, lokalnie hostowanym, serwerem aplikacji.
@@ -262,37 +312,3 @@ GET http://localhost:8080/""?transforms=""&transforms=""...
 |`http://localhost:8080/api/transform?text=Ala%20ma%2023%20koty&transforms=ERROR`|`"error": "Bad Request", "message": "Nieznana transformacja ERROR", "status": 400` |
 
 
-### Zmiana wielkości liter
-
-Dodano trzy nowe transformacje tekstu:
-
-- **UPPER** – zamienia wszystkie litery w tekście na wielkie.
-- **LOWER** – zamienia wszystkie litery w tekście na małe.
-- **CAPITALIZE** – zamienia pierwszą literę każdego wyrazu na wielką.
-
-Transformacje obsługują znaki UTF-8. W przypadku `CAPITALIZE` zachowywane są oryginalne odstępy, tabulatory oraz znaki nowej linii.
-
-**Przykłady:**
-
-| Transformacja | Tekst wejściowy | Wynik |
-|---|---|---|
-| UPPER | `hello world` | `HELLO WORLD` |
-| LOWER | `HELLO WORLD` | `hello world` |
-| CAPITALIZE | `hello world` | `Hello World` |
-
-**Przykład użycia:**
-
-```java
-new TextTransformer(new String[]{"UPPER"});
-new TextTransformer(new String[]{"LOWER"});
-new TextTransformer(new String[]{"CAPITALIZE"});
-```
-
-**Testy:**
-
-Dodano osobne klasy testowe:
-- `UpperTest`
-- `LowerTest`
-- `CapitalizeTest`
-
-Testy sprawdzają poprawność transformacji, obsługę pustego tekstu oraz zachowanie spacji, tabulatorów i znaków nowej linii.
