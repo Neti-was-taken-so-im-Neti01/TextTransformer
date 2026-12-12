@@ -182,3 +182,48 @@ Wypisuje `OK` lub `BŁĄD`.
 | `Ala ma kota` | `Ala ma kota` |
 | `100% #test` | `100% #test` |
 | Pusty tekst | Pusty tekst |
+
+## Usuwanie powtarzających się wyrazów
+
+Transformacja `REMOVE_DUPLICATES` usuwa identyczne wyrazy występujące bezpośrednio obok siebie, pozostawiając tylko ich pierwsze wystąpienie.
+
+### Testy
+
+Testy znajdują się w klasie `RemoveDuplicatesTest` w pliku `TestTransformer.java`.
+
+| Tekst wejściowy | Oczekiwany wynik |
+|---|---|
+| do do | do |
+| do do do do | do |
+| do do po po | do po |
+| żółć żółć 你好 你好 | żółć 你好 |
+
+Testy można uruchomić za pomocą metody `main()` klasy `TestTransformer`.
+
+## REST API
+
+Program obsługuje żądania HTTP poprzez REST API oraz Spring Boot'a, dzięki czemu możliwa jest komunikacja z działającym, lokalnie hostowanym, serwerem aplikacji.
+Program wykorzystuje poniższe struktury do obsługi żądań i odpowiedzi HTTP.
+
+### Struktura Żądań
+
+Struktura żądań znajduje się w `TransformRequest` i składa się z pola `text` typu String, który stanowi tekst, który ma zostać poddany transformacjom, a także z pola `transforms` typu String List, który przechowuje transformacje i ich kolejność wykonania.
+
+**Struktura w formacie JSON:**
+```json
+{
+  "text" : "",
+  "transforms": []
+}
+```
+
+### Struktura Odpowiedzi
+
+Struktura odpowiedzi znajduje się w `TransformResponse` i składa się z pola `result` typu String, który przechowuje tekst z żądania poddany transformacjom zawartym w żądaniu.
+
+**Struktura w formacie JSON:**
+```json
+{
+  "result": ""
+}
+```

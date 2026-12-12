@@ -58,6 +58,10 @@ public class TextTransformer {
                         result = new CapitalizeDecorator(result);
                         break;
 
+                    case "REMOVE_DUPLICATES":
+                        result = new RemoveDuplicatesDecorator(result);
+                        break;
+
                     default:
                         // Brak obslugi nieznanych transformacji
                         throw new IllegalArgumentException(
