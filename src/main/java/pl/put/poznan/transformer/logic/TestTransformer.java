@@ -220,6 +220,21 @@ class LatexSpecialCharactersTest {
     }
 }
 
+
+class RemoveDuplicatesTest {
+
+    public static void run() {
+        TextTransformer transformer = new TextTransformer(
+                new String[]{"REMOVE_DUPLICATES"}
+        );
+
+        String[][] cases = {
+                {"do do", "do"},
+                {"do do do do", "do"},
+                {"do do po po", "do po"},
+                {"żółć żółć 工程師 工程師", "żółć 工程師"}
+}
+            
 /**
  * Test zamiany wszystkich liter na wielkie.
  */
