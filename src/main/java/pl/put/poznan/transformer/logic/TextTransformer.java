@@ -62,6 +62,10 @@ public class TextTransformer {
                         result = new RemoveDuplicatesDecorator(result);
                         break;
 
+                    case "REVERSE":
+                        result = new ReverseDecorator(result);
+                        break;
+
                     default:
                         // Brak obslugi nieznanych transformacji
                         throw new IllegalArgumentException(

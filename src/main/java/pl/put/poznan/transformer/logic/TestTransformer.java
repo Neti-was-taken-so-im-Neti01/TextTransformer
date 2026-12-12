@@ -35,6 +35,9 @@ public class TestTransformer {
 
         System.out.println("\n--RemoveDuplicatesTest--");
         RemoveDuplicatesTest.run();
+
+        System.out.println("\n--ReverseTest--");
+        ReverseTest.run();
         
     }
 }
@@ -327,6 +330,39 @@ class CapitalizeTest {
                 {"hello\nworld", "Hello\nWorld"},
                 {"  hello\t  world\njava  ", "  Hello\t  World\nJava  "},
                 {"piękny słoneczny dzień", "Piękny Słoneczny Dzień"},
+                {"", ""}
+        };
+
+        for (String[] testCase : cases) {
+            String input = testCase[0];
+            String expected = testCase[1];
+            String actual = transformer.transform(input);
+
+            System.out.println("I: '" + input + "' \nE: '" + expected + "' \nA: '" + actual + "'");
+            System.out.println(expected.equals(actual) ? "OK" : "BŁĄD");
+            System.out.println();
+        }
+    }
+}
+
+/**
+ * Test odwracania tekstu z zachowaniem pozycji wielkich i małych liter.
+ */
+class ReverseTest {
+
+    public static void run() {
+        TextTransformer transformer = new TextTransformer(
+                new String[]{"REVERSE"}
+        );
+
+        String[][] cases = {
+                {"MirEk", "KerIm"},
+                {"Hello", "Olleh"},
+                {"ABC", "CBA"},
+                {"abc", "cba"},
+                {"Ala ma kota", "Atok am ala"},
+                {"hello\tworld", "dlrow\tolleh"},
+                {"hellO\nworld", "dlroW\nolleh"},
                 {"", ""}
         };
 
