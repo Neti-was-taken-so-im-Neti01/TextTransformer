@@ -28,3 +28,14 @@ X - najnowsza stabilna wersja projektu, która buduje się i jest w pełni funkc
 Y - najnowsza nowa funkcjonalność lub poprawka
 
 Zmiany tag'u jak i wersji projektu w `pom.xml` powinny być dokonywane wraz z merge'em branch'a podczas pull request'u. Może to być osobny commit niepowiązany z jakimkolwiek Issue.
+
+## Kompilacja Projektu
+
+Od wersji 1.0 dostępny będzie plik .jar powiązany z ostatnią dostępną wersją np.: `target/io-project-architecture-1.0.jar`. Stworzenie pakietu .jar jest opcjonalne przy wersjach pośrednich, lecz obligatoryjne przy przejściu do następnej wersji stabilnej.
+
+Aby zkompilować program należy zbudować go z pliku .jar poprzez poniższą komendę
+
+```bash
+java -jar target/io-project-architecture-X.Y.jar
+```
+gdzie X.Y to najnowsza dostępna wersja projektu.
