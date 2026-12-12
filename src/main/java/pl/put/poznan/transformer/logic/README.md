@@ -227,3 +227,38 @@ Struktura odpowiedzi znajduje się w `TransformResponse` i składa się z pola `
   "result": ""
 }
 ```
+
+### Zmiana wielkości liter
+
+Dodano trzy nowe transformacje tekstu:
+
+- **UPPER** – zamienia wszystkie litery w tekście na wielkie.
+- **LOWER** – zamienia wszystkie litery w tekście na małe.
+- **CAPITALIZE** – zamienia pierwszą literę każdego wyrazu na wielką.
+
+Transformacje obsługują znaki UTF-8. W przypadku `CAPITALIZE` zachowywane są oryginalne odstępy, tabulatory oraz znaki nowej linii.
+
+**Przykłady:**
+
+| Transformacja | Tekst wejściowy | Wynik |
+|---|---|---|
+| UPPER | `hello world` | `HELLO WORLD` |
+| LOWER | `HELLO WORLD` | `hello world` |
+| CAPITALIZE | `hello world` | `Hello World` |
+
+**Przykład użycia:**
+
+```java
+new TextTransformer(new String[]{"UPPER"});
+new TextTransformer(new String[]{"LOWER"});
+new TextTransformer(new String[]{"CAPITALIZE"});
+```
+
+**Testy:**
+
+Dodano osobne klasy testowe:
+- `UpperTest`
+- `LowerTest`
+- `CapitalizeTest`
+
+Testy sprawdzają poprawność transformacji, obsługę pustego tekstu oraz zachowanie spacji, tabulatorów i znaków nowej linii.
