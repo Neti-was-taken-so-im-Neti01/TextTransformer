@@ -1,46 +1,76 @@
+
 package pl.put.poznan.transformer.rest;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import pl.put.poznan.transformer.logic.TextTransformer;
 
 import java.util.Arrays;
 
 
+/**
+ * Klasa odpowiedzialna za implementację REST API i komunikację z klientem za pośrednictwem komunikatów
+ * HTTP. Obsługiwane są dwie metody: POST i GET
+ */
+
 @RestController
-@RequestMapping("/{text}")
+@RequestMapping("/api/transform")
 public class TextTransformerController {
 
     private static final Logger logger = LoggerFactory.getLogger(TextTransformerController.class);
 
-    @RequestMapping(method = RequestMethod.GET, produces = "application/json")
-    public String get(@PathVariable String text,
-                              @RequestParam(value="transforms", defaultValue="upper,escape") String[] transforms) {
+    /**
+     * Implementacja metody POST
+     * Przyjmuje tekst oraz listę transformacji w formacie JSON
+     * Tworzy nowy obiekt TextTransformer i przekazuje do niego dane
+     * Przy braku tekstu wejściowego zwraca błąd IllegalArgumentException
+     */
+    @PostMapping(
+            consumes = MediaType.APPLICATION_JSON_VALUE,
+            produces = MediaType.APPLICATION_JSON_VALUE
+    )
+    public ResponseEntity<TransformResponse> post(
+            @RequestBody TransformRequest request) {
 
-        // log the parameters
-        logger.debug(text);
-        logger.debug(Arrays.toString(transforms));
+        String text = request.getText();
+        String[] transforms = request.getTransforms();
 
-        // perform the transformation, you should run your logic here, below is just a silly example
+        logger.debug("Tekst wejściowy: {}", text);
+        logger.debug("Transformacje: {}", Arrays.toString(transforms));
+
+        if (text == null) {
+            throw new IllegalArgumentException("Tekst wejściowy nie może być pusty.");
+        }
+
         TextTransformer transformer = new TextTransformer(transforms);
-        return transformer.transform(text);
+
+        String result = transformer.transform(text);
+
+        return ResponseEntity.ok(new TransformResponse(result));
     }
 
-    @RequestMapping(method = RequestMethod.POST, produces = "application/json")
-    public String post(@PathVariable String text,
-                      @RequestBody String[] transforms) {
+    /**
+     * Implementacja metody GET
+     * Przyjmuje tekst i transformacje jako parametry URL
+     * Tworzy nowy obiekt TextTransformer i przekazuje do niego dane
+     */
+    @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<TransformResponse> get(
+            @RequestParam String text,
+            @RequestParam(required = false) String[] transforms) {
 
-        // log the parameters
-        logger.debug(text);
-        logger.debug(Arrays.toString(transforms));
+        logger.debug("Tekst wejściowy: {}", text);
+        logger.debug("Transformacje: {}", Arrays.toString(transforms));
 
-        // perform the transformation, you should run your logic here, below is just a silly example
         TextTransformer transformer = new TextTransformer(transforms);
-        return transformer.transform(text);
+
+        String result = transformer.transform(text);
+
+        return ResponseEntity.ok(new TransformResponse(result));
     }
-
-
-
 }
-
-

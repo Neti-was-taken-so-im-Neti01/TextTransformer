@@ -227,3 +227,20 @@ Struktura odpowiedzi znajduje się w `TransformResponse` i składa się z pola `
   "result": ""
 }
 ```
+
+### Metody Komunikacji HTTP
+
+Program obsługuje metody `GET` i `POST`. `GET` wykorzystuje adres URL do przekazywania wartości. `POST` wykorzystuje strukturę JSON do przekazywania wartości w ciele żądania.
+
+**Struktura GET:**
+```http request
+GET http://localhost:8080/""?transforms=""&transforms=""...
+```
+
+**Struktura POST:**
+```json
+{
+  "text" : "",
+  "transforms" : []
+}
+```
