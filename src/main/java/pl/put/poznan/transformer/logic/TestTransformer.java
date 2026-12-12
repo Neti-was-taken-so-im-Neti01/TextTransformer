@@ -233,6 +233,18 @@ class RemoveDuplicatesTest {
                 {"do do do do", "do"},
                 {"do do po po", "do po"},
                 {"żółć żółć 工程師 工程師", "żółć 工程師"}
+        };
+
+        for (String[] testCase : cases) {
+            String input = testCase[0];
+            String expected = testCase[1];
+            String actual = transformer.transform(input);
+
+            System.out.println("I: '" + input + "' \nE: '" + expected + "' \nA: '" + actual + "'");
+            System.out.println(expected.equals(actual) ? "OK" : "BŁĄD");
+            System.out.println();
+        }
+    }
 }
             
 /**
