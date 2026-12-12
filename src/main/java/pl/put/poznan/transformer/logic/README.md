@@ -244,3 +244,19 @@ GET http://localhost:8080/""?transforms=""&transforms=""...
   "transforms" : []
 }
 ```
+
+### Testy
+
+**POST:**
+
+| Tekst wejściowy | Oczekiwany wynik |
+|---|---|
+| `"text" : "Ala ma 23 koty, "transforms" : ["INTEGERS_TO_WORDS","TEST"]` | `"result" : "Ala ma dwadzieścia trzy koty abba"`|
+| `"text" : "Ala ma 23 koty, "transforms" : ["ERROR"]` | `"error": "Bad Request", "message": "Nieznana transformacja ERROR", "status": 400` |
+
+**GET:**
+
+| Tekst wejściowy | Oczekiwany wynik |
+|---|---|
+| `http://localhost:8080/api/transform?text=Ala%20ma%2023%20koty&transforms=INTEGERS_TO_WORDS`| `"result" : "Ala ma dwadzieścia trzy koty"` |
+|`http://localhost:8080/api/transform?text=Ala%20ma%2023%20koty&transforms=ERROR`|`"error": "Bad Request", "message": "Nieznana transformacja ERROR", "status": 400` |
