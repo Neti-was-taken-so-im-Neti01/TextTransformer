@@ -32,6 +32,9 @@ public class TestTransformer {
 
         System.out.println("\n--CapitalizeTest--");
         CapitalizeTest.run();
+
+        System.out.println("\n--RemoveDuplicatesTest--");
+        RemoveDuplicatesTest.run();
         
     }
 }
