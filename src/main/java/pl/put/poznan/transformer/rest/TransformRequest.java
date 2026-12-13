@@ -3,7 +3,7 @@ package pl.put.poznan.transformer.rest;
 
 /**
  * Klasa stanowiąca strukturę obiektową żądań HTTP odbieranych przez REST API. Struktura składa się
- * z tekstu, który ma zostać poddany transformacjom, a także z  listy
+ * z tekstu, który ma zostać poddany transformacjom, a także z  listy.
  * transformacji, które mają zostać wykonane.
  */
 

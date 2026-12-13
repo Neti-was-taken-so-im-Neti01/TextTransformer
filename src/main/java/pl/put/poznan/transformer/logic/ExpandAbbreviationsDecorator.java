@@ -1,11 +1,24 @@
 package pl.put.poznan.transformer.logic;
 
+/**
+ * Dekorator rozwijający skróty.
+ * @see TextDecorator
+ */
 public class ExpandAbbreviationsDecorator extends TextDecorator {
 
+    /**
+     * Tworzy dekorator.
+     * @param textTransform poprzednia transformacja
+     */
     public ExpandAbbreviationsDecorator(TextTransform textTransform) {
         super(textTransform);
     }
 
+    /**
+     * Rozwija obsługiwane skróty z zachowaniem wielkości liter.
+     * @param text tekst wejściowy
+     * @return tekst z rozwiniętymi skrótami
+     */
     @Override
     public String transform(String text) {
         text = textTransform.transform(text);

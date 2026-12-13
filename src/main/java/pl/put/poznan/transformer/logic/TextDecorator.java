@@ -1,13 +1,20 @@
 package pl.put.poznan.transformer.logic;
 
 /**
- * Klasa bazowa dla dekoratorów.
- * Przechowuje obiekt, który zostanie opakowany kolejną transformacją.
+ * Klasa bazowa dekoratorów.
+ * @see TextTransform
  */
 public abstract class TextDecorator implements TextTransform {
 
+    /**
+     * Poprzednia transformacja.
+     */
     protected TextTransform textTransform;
 
+    /**
+     * Tworzy dekorator.
+     * @param textTransform poprzednia transformacja
+     */
     public TextDecorator(TextTransform textTransform) {
         this.textTransform = textTransform;
     }

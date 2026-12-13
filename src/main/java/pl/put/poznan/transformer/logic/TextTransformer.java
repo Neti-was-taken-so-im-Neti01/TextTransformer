@@ -2,17 +2,36 @@
 package pl.put.poznan.transformer.logic;
 
 /**
- * Klasa tworząca łańcuch dekoratorów na podstawie przekazanych transformacji
- * uruchamia go na podanym tekście.
+ * Klasa odpowiedzialna za wykonywanie transformacji tekstu
+ * z wykorzystaniem wzorca projektowego Dekorator.
+ *
+ * Tworzy łańcuch dekoratorów na podstawie przekazanych
+ * nazw transformacji i wykonuje go na podanym tekście.
+ *
+ * @see TextTransform
+ * @see TextDecorator
  */
 public class TextTransformer {
 
     private final String[] transforms;
 
+    /**
+     * Tworzy obiekt transformatora tekstu.
+     *
+     * @param transforms tablica nazw transformacji do wykonania
+     */
     public TextTransformer(String[] transforms){
         this.transforms = transforms;
     }
 
+    /**
+     * Wykonuje wskazane transformacje na przekazanym tekście
+     * w kolejności ich występowania w tablicy transformacji.
+     *
+     * @param text tekst przeznaczony do transformacji
+     * @return tekst po wykonaniu wszystkich transformacji
+     * @throws IllegalArgumentException gdy podano nieznaną transformację
+     */
     public String transform(String text){
 
         //Podstawowy obiekt nie zmieniający tekstu
@@ -67,14 +86,12 @@ public class TextTransformer {
                         break;
 
                     default:
-                        // Brak obslugi nieznanych transformacji
                         throw new IllegalArgumentException(
                             "Nieznana transformacja " + transform
                         );
                 }
             }
         }
-        // Uruchomienie łańcucha transformacji na tekście
         return result.transform(text);
     }
 }

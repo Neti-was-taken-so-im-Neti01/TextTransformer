@@ -39,3 +39,15 @@ Aby zkompilować program należy zbudować go z pliku .jar poprzez poniższą ko
 java -jar target/io-project-architecture-X.Y.jar
 ```
 gdzie X.Y to najnowsza dostępna wersja projektu.
+
+## Dokumentacja JavaDoc
+
+Dokumentacja JavaDoc jest generowana automatycznie podczas budowania projektu za pomocą polecenia:
+
+```bash
+mvn clean package
+```
+
+Wygenerowana dokumentacja znajduje się w katalogu `target/reports/apidocs/`. Aby ją wyświetlić, należy otworzyć plik `index.html` w przeglądarce.
+
+Nowe warianty transformacji tekstu powinny zawierać komentarze JavaDoc. Zostaną one automatycznie uwzględnione podczas kolejnego budowania projektu.

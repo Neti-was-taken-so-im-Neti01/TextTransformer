@@ -29,6 +29,8 @@ public class TextTransformerController {
      * Przyjmuje tekst oraz listę transformacji w formacie JSON
      * Tworzy nowy obiekt TextTransformer i przekazuje do niego dane
      * Przy braku tekstu wejściowego zwraca błąd IllegalArgumentException
+     * @param request dane wejściowe transformacji
+     * @return odpowiedź z przekształconym tekstem
      */
     @PostMapping(
             consumes = MediaType.APPLICATION_JSON_VALUE,
@@ -55,9 +57,12 @@ public class TextTransformerController {
     }
 
     /**
-     * Implementacja metody GET
-     * Przyjmuje tekst i transformacje jako parametry URL
-     * Tworzy nowy obiekt TextTransformer i przekazuje do niego dane
+     * Implementacja metody GET.
+     * Przyjmuje tekst i transformacje jako parametry URL.
+     * Tworzy nowy obiekt TextTransformer i przekazuje do niego dane.
+     * @param text tekst wejściowy
+     * @param transforms nazwy transformacji
+     * @return odpowiedź z przekształconym tekstem
      */
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<TransformResponse> get(

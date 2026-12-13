@@ -1,10 +1,15 @@
 package pl.put.poznan.transformer.logic;
 
 /**
- * Klasa służąca do wykonywania testów.
+ * Klasa uruchamiająca wymyślone przez nas testy transformacji tekstu.
+ * @see TextTransformer
  */
 public class TestTransformer {
 
+    /**
+     * Uruchamia wszystkie wymyślone przez nas testy transformacji.
+     * @param args argumenty programu
+     */
     public static void main(String[] args) {
         System.out.println("--DecoratorTest--");
         DecoratorTest.run();
@@ -43,10 +48,13 @@ public class TestTransformer {
 }
 
 /**
- * Test TextDecorator'a
+ * Test TextDecorator'a.
  */
 class DecoratorTest {
 
+    /**
+     * Wykonuje testy transformacji.
+     */
     public static void run() {
         String[] transforms = {"teSt"};
 
@@ -63,6 +71,9 @@ class DecoratorTest {
  */
 class ExpandAbbreviationsTest {
 
+    /**
+     * Wykonuje testy transformacji.
+     */
     public static void run() {
         TextTransformer transformer = new TextTransformer(
                 new String[]{"EXPAND_ABBREVIATIONS"}
@@ -94,10 +105,13 @@ class ExpandAbbreviationsTest {
 }
 
 /**
- * Test zwijania w skróty
+ * Test zwijania w skróty.
  */
 class ShortenAbbreviationsTest {
 
+    /**
+     * Wykonuje testy transformacji.
+     */
     public static void run() {
         TextTransformer transformer = new TextTransformer(
                 new String[]{"SHORTEN_ABBREVIATIONS"}
@@ -134,6 +148,9 @@ class ShortenAbbreviationsTest {
  */
 class IntegersToWordsTest {
 
+    /**
+     * Wykonuje testy transformacji.
+     */
     public static void run() {
         TextTransformer transformer = new TextTransformer(
                 new String[]{"INTEGERS_TO_WORDS"}
@@ -165,6 +182,9 @@ class IntegersToWordsTest {
  */
 class FloatsToWordsTest {
 
+    /**
+     * Wykonuje testy transformacji.
+     */
     public static void run() {
         TextTransformer transformer = new TextTransformer(
                 new String[]{"FLOATS_TO_WORDS"}
@@ -194,6 +214,9 @@ class FloatsToWordsTest {
  */
 class LatexSpecialCharactersTest {
 
+    /**
+     * Wykonuje testy transformacji.
+     */
     public static void run() {
         TextTransformer transformer = new TextTransformer(
                 new String[]{"LATEX_SPECIAL_CHARACTERS"}
@@ -223,9 +246,14 @@ class LatexSpecialCharactersTest {
     }
 }
 
-
+/**
+ * Test usuwania sąsiadujących powtórzeń wyrazów.
+ */
 class RemoveDuplicatesTest {
 
+    /**
+     * Wykonuje testy transformacji.
+     */
     public static void run() {
         TextTransformer transformer = new TextTransformer(
                 new String[]{"REMOVE_DUPLICATES"}
@@ -255,6 +283,9 @@ class RemoveDuplicatesTest {
  */
 class UpperTest {
 
+    /**
+     * Wykonuje testy transformacji.
+     */
     public static void run() {
         TextTransformer transformer = new TextTransformer(
                 new String[]{"UPPERCASE"}
@@ -286,6 +317,9 @@ class UpperTest {
  */
 class LowerTest {
 
+    /**
+     * Wykonuje testy transformacji.
+     */
     public static void run() {
         TextTransformer transformer = new TextTransformer(
                 new String[]{"LOWERCASE"}
@@ -317,6 +351,9 @@ class LowerTest {
  */
 class CapitalizeTest {
 
+    /**
+     * Wykonuje testy transformacji.
+     */
     public static void run() {
         TextTransformer transformer = new TextTransformer(
                 new String[]{"CAPITALIZE"}
@@ -350,6 +387,9 @@ class CapitalizeTest {
  */
 class ReverseTest {
 
+    /**
+     * Wykonuje testy transformacji.
+     */
     public static void run() {
         TextTransformer transformer = new TextTransformer(
                 new String[]{"REVERSE"}

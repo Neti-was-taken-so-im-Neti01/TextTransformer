@@ -4,17 +4,20 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Dekorator zamieniający liczby całkowite od -1000 do 1000 na polski zapis słowny.
- * Liczby poza zakresem i ułamki pozostają bez zmian.
+ * Dekorator zamieniający liczby całkowite od -1000 do 1000 na słowa.
+ * @see TextDecorator
  */
 public class IntegersToWordsDecorator extends TextDecorator {
 
-    // Wyszukuje liczby z opcjonalnym znakiem + lub -.
-    // Przed i po liczbie dopuszcza początek lub koniec tekstu, biały znak albo jeden ze znaków: . , ; : ! ? ( ) [ ] { }
-    // Dopasowuje również cały zapis ułamkowy, np. 3.14 lub 2,5, aby podczas konwersji pozostawić go bez zmian.
-    // Zmieniam na protected, żeby FloatsToWords działał.
+    /**
+     * Wzorzec wyszukujący liczby w tekście.
+     */
     protected static final Pattern NUMBER = Pattern.compile(
             "(?<![^\\s.,;:!?()\\[\\]{}])[+-]?[0-9]+([.,][0-9]+)*(?![^\\s.,;:!?()\\[\\]{}])"
+            // Wyszukuje liczby z opcjonalnym znakiem + lub -.
+            // Przed i po liczbie dopuszcza początek lub koniec tekstu, biały znak albo jeden ze znaków: . , ; : ! ? ( ) [ ] { }
+            // Dopasowuje również cały zapis ułamkowy, np. 3.14 lub 2,5, aby podczas konwersji pozostawić go bez zmian.
+            // Zmieniam na protected, żeby FloatsToWords działał.
     );
 
     private static final String[] UNITS = {
@@ -68,10 +71,20 @@ public class IntegersToWordsDecorator extends TextDecorator {
             "dziewięćset"
     };
 
+
+    /**
+     * Tworzy dekorator.
+     * @param textTransform poprzednia transformacja
+     */
     public IntegersToWordsDecorator(TextTransform textTransform) {
         super(textTransform);
     }
 
+    /**
+     * Zamienia liczby całkowite na zapis słowny.
+     * @param text tekst wejściowy
+     * @return tekst po zamianie liczb
+     */
     @Override
     public String transform(String text) {
 
@@ -103,8 +116,13 @@ public class IntegersToWordsDecorator extends TextDecorator {
         return result.toString();
     }
 
-    // Ustawiam na protected, żeby FloatsToWordsDecorator mógł to odziedziczyć
-    protected static String toWords(int number) {
+
+    /**
+     * Zamienia liczbę całkowitą na słowa.
+     * @param number liczba od -1000 do 1000
+     * @return zapis słowny liczby
+     */
+    protected static String toWords(int number) { // Ustawiam na protected, żeby FloatsToWordsDecorator mógł to odziedziczyć
         if (number < 0) {
             return "minus " + toWords(-number);
         }
