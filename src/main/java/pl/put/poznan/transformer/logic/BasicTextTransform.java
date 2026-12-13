@@ -1,7 +1,7 @@
 package pl.put.poznan.transformer.logic;
 
 /**
- * Podstawowy transformacja, która nie wykonuje żadnej transformacji.
+ * Podstawowa transformacja, która nie wykonuje żadnej transformacji.
  * Na niej budowany jest łańcuch dekoratorów.
  * @see TextTransform
  */

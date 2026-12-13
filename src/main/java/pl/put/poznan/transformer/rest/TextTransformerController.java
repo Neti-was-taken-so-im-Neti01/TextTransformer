@@ -57,9 +57,9 @@ public class TextTransformerController {
     }
 
     /**
-     * Implementacja metody GET
-     * Przyjmuje tekst i transformacje jako parametry URL
-     * Tworzy nowy obiekt TextTransformer i przekazuje do niego dane
+     * Implementacja metody GET.
+     * Przyjmuje tekst i transformacje jako parametry URL.
+     * Tworzy nowy obiekt TextTransformer i przekazuje do niego dane.
      * @param text tekst wejściowy
      * @param transforms nazwy transformacji
      * @return odpowiedź z przekształconym tekstem

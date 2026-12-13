@@ -1,13 +1,13 @@
 package pl.put.poznan.transformer.logic;
 
 /**
- * Klasa uruchamiająca testy transformacji tekstu.
+ * Klasa uruchamiająca wymyślone przez nas testy transformacji tekstu.
  * @see TextTransformer
  */
 public class TestTransformer {
 
     /**
-     * Uruchamia wszystkie testy transformacji.
+     * Uruchamia wszystkie wymyślone przez nas testy transformacji.
      * @param args argumenty programu
      */
     public static void main(String[] args) {
@@ -48,7 +48,7 @@ public class TestTransformer {
 }
 
 /**
- * Test TextDecorator'a
+ * Test TextDecorator'a.
  */
 class DecoratorTest {
 
@@ -105,7 +105,7 @@ class ExpandAbbreviationsTest {
 }
 
 /**
- * Test zwijania w skróty
+ * Test zwijania w skróty.
  */
 class ShortenAbbreviationsTest {
 

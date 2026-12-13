@@ -14,7 +14,7 @@ import org.slf4j.LoggerFactory;
 
 
 /**
- * Klasa odpowiedzialna za zwracanie błędów
+ * Klasa odpowiedzialna za zwracanie błędów.
  */
 
 @RestControllerAdvice

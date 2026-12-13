@@ -11,8 +11,7 @@ public class RemoveDuplicatesDecorator extends TextDecorator {
     /**
      * Wzorzec wykrywający powtarzające się wyrazy.
      */
-    private static final Pattern DUPLICATES = Pattern.compile("(?U)\\b(\\w+)(?:\\s+\\1\\b)+");
-
+    private static final Pattern DUPLICATES = Pattern.compile("(?U)(?<!\\S)(\\S+)(?:\\s+\\1(?!\\S))+");
     /**
      * Tworzy dekorator.
      * @param textTransform poprzednia transformacja
