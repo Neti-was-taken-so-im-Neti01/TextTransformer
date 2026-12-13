@@ -2,13 +2,23 @@ package pl.put.poznan.transformer.logic;
 
 /**
  * Dekorator odwracający tekst z zachowaniem pozycji wielkich i małych liter.
+ * @see TextDecorator
  */
 public class ReverseDecorator extends TextDecorator {
 
+    /**
+     * Tworzy dekorator.
+     * @param textTransform poprzednia transformacja
+     */
     public ReverseDecorator(TextTransform textTransform) {
         super(textTransform);
     }
 
+    /**
+     * Odwraca tekst z zachowaniem wielkości liter na danych pozycjach.
+     * @param text tekst wejściowy
+     * @return odwrócony tekst
+     */
     @Override
     public String transform(String text) {
         text = textTransform.transform(text);

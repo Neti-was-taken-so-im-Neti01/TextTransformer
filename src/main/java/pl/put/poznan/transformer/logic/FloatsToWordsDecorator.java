@@ -3,14 +3,24 @@ package pl.put.poznan.transformer.logic;
 import java.util.regex.Matcher;
 
 /**
- * Zamienia liczby do części setnych po kropce lub przecinku na słowa.
+ * Dekorator zamieniający liczby dziesiętne do części setnych na słowa.
+ * @see IntegersToWordsDecorator
  */
 public class FloatsToWordsDecorator extends IntegersToWordsDecorator {
 
+    /**
+     * Tworzy dekorator.
+     * @param textTransform poprzednia transformacja
+     */
     public FloatsToWordsDecorator(TextTransform textTransform) {
         super(textTransform);
     }
 
+    /**
+     * Zamienia liczby dziesiętne na zapis słowny.
+     * @param text tekst wejściowy
+     * @return tekst po zamianie liczb
+     */
     @Override
     public String transform(String text) {
         text = textTransform.transform(text);
@@ -27,6 +37,11 @@ public class FloatsToWordsDecorator extends IntegersToWordsDecorator {
         return result.toString();
     }
 
+    /**
+     * Zamienia pojedynczą liczbę dziesiętną na słowa.
+     * @param number zapis liczby
+     * @return zapis słowny lub niezmieniona liczba
+     */
     private String convert(String number) {
         String[] parts = number.split("[.,]");
 

@@ -25,7 +25,9 @@ public class RestExceptionHandler {
 
     /**
      * Nieznana transformacja lub nieprawidłowe argumenty.
-     * HTTP 400
+     * HTTP 400.
+     * @param exception zgłoszony wyjątek
+     * @return odpowiedź HTTP 400
      */
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<Map<String, Object>> handleIllegalArgument(
@@ -39,7 +41,9 @@ public class RestExceptionHandler {
 
     /**
      * Nieoczekiwany błąd serwera.
-     * HTTP 500
+     * HTTP 500.
+     * @param exception zgłoszony wyjątek
+     * @return odpowiedź HTTP 500
      */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, Object>> handleGeneralException(

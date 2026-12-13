@@ -3,23 +3,24 @@ package pl.put.poznan.transformer.logic;
 
 /**
  * Dekorator dostosowujący znaki specjalne do formatu LaTeX.
- * Dodaje znak odwrotnego ukośnika przed znakami & oraz $.
+ * Dodaje znak odwrotnego ukośnika przed znakami {@code &} oraz {@code $}.
  * Pozostałe znaki pozostają bez zmian.
+ * @see TextDecorator
  */
 public class LatexSpecialCharactersDecorator extends TextDecorator {
 
     /**
-     * Tworzy dekorator zamieniający znaki specjalne na format LaTeX
-     * @param textTransform poprzednia transformacja w łańcuchu dekoratorów
+     * Tworzy dekorator.
+     * @param textTransform poprzednia transformacja
      */
     public LatexSpecialCharactersDecorator(TextTransform textTransform) {
         super(textTransform);
     }
 
     /**
-     * Wykrywa i zamienia znaki specjalne na format wspierany przez LaTeX.
+     * Dodaje odwrotny ukośnik przed znakami {@code &} i {@code $}.
      * @param text tekst wejściowy
-     * @return tekst z odpowiednio zamienionymi znakami specjalnymi
+     * @return tekst dostosowany do formatu LaTeX
      */
     @Override
     public String transform(String text) {

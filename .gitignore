@@ -1,4 +1,13 @@
-target/
+target/*
+
+!target/io-project-architecture-1.2.jar
+!target/io-project-architecture-1.2-javadoc.jar
+
+!target/reports/
+target/reports/*
+!target/reports/apidocs/
+!target/reports/apidocs/**
+
 pom.xml.tag
 pom.xml.releaseBackup
 pom.xml.versionsBackup
