@@ -1,7 +1,8 @@
 target/*
 
-!target/io-project-architecture-1.2.jar
-!target/io-project-architecture-1.2-javadoc.jar
+!target/
+!target/io-project-architecture-*.jar
+!target/io-project-architecture-*-javadoc.jar
 
 !target/reports/
 target/reports/*
@@ -18,6 +19,8 @@ buildNumber.properties
 .mvn/timing.properties
 # https://maven.apache.org/tools/wrapper/#Usage_with_or_without_Binary_JAR
 .mvn/wrapper/maven-wrapper.jar
+
+.idea
 
 # Eclipse m2e generated files
 # Eclipse Core
