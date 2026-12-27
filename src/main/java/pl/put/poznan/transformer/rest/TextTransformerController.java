@@ -29,8 +29,11 @@ public class TextTransformerController {
      * Przyjmuje tekst oraz listę transformacji w formacie JSON
      * Tworzy nowy obiekt TextTransformer i przekazuje do niego dane
      * Przy braku tekstu wejściowego zwraca błąd IllegalArgumentException
+     * Weryfikuje tekst wejściowy pod kątem SQL Injection oraz Code Injection.
      * @param request dane wejściowe transformacji
      * @return odpowiedź z przekształconym tekstem
+     * @throws IllegalArgumentException w przypadku braku tekstu
+     * lub wykrycia potencjalnego zagrożenia
      */
     @PostMapping(
             consumes = MediaType.APPLICATION_JSON_VALUE,
@@ -41,6 +44,8 @@ public class TextTransformerController {
 
         String text = request.getText();
         String[] transforms = request.getTransforms();
+
+        InjectionFilter.validate(text);
 
         logger.debug("Tekst wejściowy: {}", text);
         logger.debug("Transformacje: {}", Arrays.toString(transforms));
@@ -60,14 +65,19 @@ public class TextTransformerController {
      * Implementacja metody GET.
      * Przyjmuje tekst i transformacje jako parametry URL.
      * Tworzy nowy obiekt TextTransformer i przekazuje do niego dane.
+     * Weryfikuje tekst wejściowy pod kątem SQL Injection oraz Code Injection.
      * @param text tekst wejściowy
      * @param transforms nazwy transformacji
      * @return odpowiedź z przekształconym tekstem
+     * @throws IllegalArgumentException w przypadku braku tekstu
+     * lub wykrycia potencjalnego zagrożenia
      */
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<TransformResponse> get(
             @RequestParam String text,
             @RequestParam(required = false) String[] transforms) {
+
+        InjectionFilter.validate(text);
 
         logger.debug("Tekst wejściowy: {}", text);
         logger.debug("Transformacje: {}", Arrays.toString(transforms));
