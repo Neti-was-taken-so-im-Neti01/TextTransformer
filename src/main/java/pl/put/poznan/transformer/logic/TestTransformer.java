@@ -43,6 +43,9 @@ public class TestTransformer {
 
         System.out.println("\n--ReverseTest--");
         ReverseTest.run();
+
+        System.out.println("\n--SortWordsTest--");
+        SortWordsTest.run();
         
     }
 }
@@ -404,6 +407,45 @@ class ReverseTest {
                 {"hello\tworld", "dlrow\tolleh"},
                 {"hellO\nworld", "dlroW\nolleh"},
                 {"", ""}
+        };
+
+        for (String[] testCase : cases) {
+            String input = testCase[0];
+            String expected = testCase[1];
+            String actual = transformer.transform(input);
+
+            System.out.println("I: '" + input + "' \nE: '" + expected + "' \nA: '" + actual + "'");
+            System.out.println(expected.equals(actual) ? "OK" : "BŁĄD");
+            System.out.println();
+        }
+    }
+}
+
+/**
+ * Test sortowania wyrazów.
+ */
+class SortWordsTest {
+
+    /**
+     * Wykonuje testy transformacji.
+     */
+    public static void run() {
+        TextTransformer transformer = new TextTransformer(
+                new String[]{"SORT_WORDS"}
+        );
+
+        String[][] cases = {
+                {"krokodyl kot ja pies", "ja kot pies krokodyl"},
+                {"zoo ala dom", "ala dom zoo"},
+                {"kot kos koc", "koc kos kot"},
+                {"Żuk Ząb ćma", "ćma Ząb Żuk"},
+                {"pies 123 7 42", "7 42 123 pies"},
+                {"kot! & $10", "& $10 kot!"},
+                {"kot kot ja", "ja kot kot"},
+                {"pies\tkot\nja", "ja\tkot\npies"},
+                {"warcaby kot 1 noc a pracuje", "1 a kot noc pracuje warcaby"},
+                {"", ""},
+                {"   ", "   "}
         };
 
         for (String[] testCase : cases) {

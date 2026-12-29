@@ -85,6 +85,10 @@ public class TextTransformer {
                         result = new ReverseDecorator(result);
                         break;
 
+                    case "SORT_WORDS":
+                        result = new SortWordsDecorator(result);
+                        break;
+
                     default:
                         throw new IllegalArgumentException(
                             "Nieznana transformacja " + transform

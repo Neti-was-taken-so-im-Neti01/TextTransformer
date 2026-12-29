@@ -283,6 +283,51 @@ Klasa `ReverseTest` w pliku `TestTransformer.java` sprawdza odwracanie ciągu zn
 | Pusty tekst | Pusty tekst |
 
 
+## Sortowanie wyrazów
+
+Transformacja `SORT_WORDS` sortuje wyrazy w tekście rosnąco według ich długości.
+W przypadku wyrazów o jednakowej długości stosowana jest kolejność alfabetyczna,
+z uwzględnieniem polskich znaków i bez rozróżniania wielkości liter.
+
+Transformacja obsługuje liczby oraz znaki specjalne, zachowuje oryginalne
+białe znaki i współpracuje z pozostałymi dekoratorami.
+
+### Przykład działania
+
+Dla transformacji `SORT_WORDS`:
+
+```text
+krokodyl kot ja pies
+```
+
+Wynik:
+
+```text
+ja kot pies krokodyl
+```
+
+### Testy
+
+Klasa `SortWordsTest` w pliku `TestTransformer.java` sprawdza poprawność
+sortowania według długości i kolejności alfabetycznej, obsługę liczb,
+znaków specjalnych, polskich liter oraz pustego tekstu.
+Wypisuje `OK` lub `BŁĄD`.
+
+| Tekst wejściowy | Oczekiwany wynik |
+|---|---|
+| krokodyl kot ja pies | ja kot pies krokodyl |
+| zoo ala dom | ala dom zoo |
+| kot kos koc | koc kos kot |
+| Żuk Ząb ćma | ćma Ząb Żuk |
+| pies 123 7 42 | 7 42 123 pies |
+| kot! & $10 | & $10 kot! |
+| kot kot ja | ja kot kot |
+| Pusty tekst | Pusty tekst |
+| warcaby kot 1 noc a pracuje | 1 a kot noc pracuje warcaby |
+
+Testy można uruchomić za pomocą metody `main()` klasy `TestTransformer`.
+
+
 ## REST API
 
 Program obsługuje żądania HTTP poprzez REST API oraz Spring Boot'a, dzięki czemu możliwa jest komunikacja z działającym, lokalnie hostowanym, serwerem aplikacji.
